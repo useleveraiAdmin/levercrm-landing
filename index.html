@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeverCRM — The All-in-One CRM Built for Gyms</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --cream: #F9F6F2;
+    --white: #FFFFFF;
+    --red: #E63946;
+    --red-dark: #C92B3B;
+    --red-light: #FDECEA;
+    --ink: #1A1A1A;
+    --muted: #64748B;
+    --border: rgba(26, 26, 26, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* NAV */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(249, 246, 242, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .logo span.lever { color: var(--ink); }
+  .logo span.crm {
+    background: var(--red);
+    color: var(--white);
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red);
+    color: var(--white) !important;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 11px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-lg { padding: 15px 34px; font-size: 16px; }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { background: var(--white); border-color: var(--ink); }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO */
+  .hero {
+    padding: 96px 24px 72px;
+  }
+  .hero-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-light);
+    color: var(--red-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+  }
+
+  .hero h1 {
+    font-size: 50px;
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .hero p.sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .hero-note {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* HERO PRODUCT MOCKUP */
+  .mockup-stack {
+    position: relative;
+    height: 400px;
+  }
+  .mock-window {
+    position: absolute;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -22px rgba(26,26,26,0.22);
+  }
+  .mock-window.admin {
+    top: 0;
+    left: 0;
+    width: 88%;
+    z-index: 1;
+  }
+  .mock-window.member {
+    bottom: 0;
+    right: 0;
+    width: 62%;
+    z-index: 2;
+    box-shadow: 0 24px 60px -18px rgba(26,26,26,0.3);
+  }
+  .mock-topbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+  }
+  .mock-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+  .mock-title {
+    margin-left: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .mock-lock {
+    margin-left: auto;
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .mock-body { padding: 16px; }
+  .mock-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mock-stat {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .mock-stat .n { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; }
+  .mock-stat .l { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .mock-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+  }
+  .mock-row:first-child { border-top: none; }
+  .mock-avatar {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--red-light);
+    flex-shrink: 0;
+  }
+  .mock-bar { height: 7px; border-radius: 4px; background: var(--border); flex-grow: 1; }
+  .mock-bar.short { max-width: 50px; }
+  .mock-class {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+  }
+  .mock-class:first-child { border-top: none; }
+  .mock-class-info .t { font-size: 12.5px; font-weight: 600; }
+  .mock-class-info .s { font-size: 10.5px; color: var(--muted); }
+  .mock-book {
+    background: var(--red);
+    color: var(--white);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+  .mock-login-badge {
+    position: absolute;
+    bottom: -14px;
+    left: 12px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 3;
+    box-shadow: 0 10px 24px -8px rgba(26,26,26,0.4);
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 38px; }
+    .mockup-stack { height: 340px; margin-top: 20px; }
+  }
+
+  /* TRUST STRIP */
+  .value-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    padding: 40px 24px;
+  }
+  .value-grid {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .value-item { display: flex; gap: 14px; align-items: flex-start; }
+  .value-icon {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--red-light);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--red);
+    font-size: 18px;
+  }
+  .value-item h4 { font-family: 'DM Sans'; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .value-item p { font-size: 13.5px; color: var(--muted); }
+
+  @media (max-width: 800px) {
+    .value-grid { grid-template-columns: 1fr; }
+  }
+
+  /* SECTION HEADER */
+  .section {
+    padding: 88px 24px;
+  }
+  .section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 56px;
+  }
+  .section-tag {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-head h2 { font-size: 36px; margin-bottom: 14px; }
+  .section-head p { color: var(--muted); font-size: 16.5px; }
+
+  /* TWO SIDED PLATFORM */
+  .portal-grid {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .portal-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+  }
+  .portal-card .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+  .portal-card.admin .badge { background: var(--ink); color: var(--white); }
+  .portal-card.member .badge { background: var(--red-light); color: var(--red-dark); }
+
+  .portal-card h3 { font-size: 24px; margin-bottom: 10px; }
+  .portal-card > p { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+
+  .feat-list { list-style: none; }
+  .feat-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+  }
+  .feat-list li:first-child { border-top: none; }
+  .check {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--white);
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+
+  @media (max-width: 800px) {
+    .portal-grid { grid-template-columns: 1fr; }
+  }
+
+  /* WHY / PROBLEM SECTION */
+  .why-section { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .why-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .why-card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .why-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .why-card h4 { font-size: 17px; margin-bottom: 8px; font-family: 'DM Sans'; font-weight: 700; }
+  .why-card p { font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 800px) {
+    .why-grid { grid-template-columns: 1fr; }
+  }
+
+  /* PRICING */
+  .pricing-grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .plan {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .plan.featured {
+    border-color: var(--red);
+    box-shadow: 0 20px 40px -24px rgba(230,57,70,0.35);
+    position: relative;
+  }
+  .plan.featured .pop {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--red);
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+  }
+  .plan h4 { font-family: 'DM Sans'; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 14px; }
+  .plan .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .plan .price span { font-family: 'DM Sans'; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .plan .desc { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; min-height: 36px; }
+  .plan ul { list-style: none; margin-bottom: 24px; flex-grow: 1; }
+  .plan ul li {
+    font-size: 13.5px;
+    padding: 7px 0;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .plan ul li .c { color: var(--red); flex-shrink: 0; font-weight: 700; }
+  .plan .btn { width: 100%; }
+
+  @media (max-width: 980px) {
+    .pricing-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+
+  .pricing-note {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 32px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 24px;
+    text-align: center;
+  }
+  footer .logo { justify-content: center; margin-bottom: 10px; }
+  footer p { font-size: 13px; color: var(--muted); }
+  footer .support-link { display: block; margin-top: 10px; font-size: 13px; color: var(--red); font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 64px 20px 48px; }
+    .hero h1 { font-size: 32px; }
+    .section { padding: 60px 20px; }
+    .section-head h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="lever">LeverCRM</span><span class="crm">FOR GYMS</span></div>
+    <div class="nav-links">
+      <a href="#portals">Platform</a>
+      <a href="#why">Why LeverCRM</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a href="#pricing" class="btn">View Plans</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>ADMIN + MEMBER PLATFORM</div>
+      <h1>One platform. <em>Two logins.</em> Everything your gym needs.</h1>
+      <p class="sub">LeverCRM gives your staff their own admin dashboard and your members their own simple login — to book classes, manage memberships, and stay connected. No more scattered tools.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-lg">View Plans</a>
+        <a href="#portals" class="btn btn-outline btn-lg">See the Platform</a>
+      </div>
+      <p class="hero-note">Trusted by gym owners to run the front desk and the floor.</p>
+    </div>
+
+    <div class="mockup-stack">
+      <div class="mock-window admin">
+        <div class="mock-topbar">
+          <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+          <span class="mock-title">ADMIN DASHBOARD</span>
+          <span class="mock-lock">🔒 Staff Login</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-stats">
+            <div class="mock-stat"><div class="n">128</div><div class="l">Members</div></div>
+            <div class="mock-stat"><div class="n">14</div><div class="l">Classes Today</div></div>
+            <div class="mock-stat"><div class="n">96%</div><div class="l">Retention</div></div>
+          </div>
+          <div class="mock-row"><div class="mock-avatar"></div><div class="mock-bar"></div></div>
+          <div class="mock-row"><div class="mock-avatar"></div><div class="mock-bar short"></div></div>
+          <div class="mock-row"><div class="mock-avatar"></div><div class="mock-bar"></div></div>
+        </div>
+      </div>
+      <div class="mock-window member">
+        <div class="mock-topbar">
+          <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+          <span class="mock-title">MEMBER APP</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-class">
+            <div class="mock-class-info"><div class="t">6:00 AM Strength</div><div class="s">Coach Alvarez</div></div>
+            <div class="mock-book">Book</div>
+          </div>
+          <div class="mock-class">
+            <div class="mock-class-info"><div class="t">5:30 PM HIIT</div><div class="s">Coach Reyes</div></div>
+            <div class="mock-book">Book</div>
+          </div>
+        </div>
+        <div class="mock-login-badge">🔒 Member Login</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portals">
+  <div class="section-head">
+    <div class="section-tag">The Platform</div>
+    <h2>Two logins. One system.</h2>
+    <p>Your staff and your members each get their own simple, secure login — fully connected behind the scenes. Full feature lists coming soon.</p>
+  </div>
+  <div class="portal-grid">
+    <div class="portal-card admin">
+      <span class="badge">Admin Side</span>
+      <h3>Run the gym floor</h3>
+      <p>Everything your staff needs to manage classes, members, and daily operations from one dashboard.</p>
+      <ul class="feat-list">
+        <li><span class="check">✓</span>Class & schedule management</li>
+        <li><span class="check">✓</span>Member roster and profiles</li>
+        <li><span class="check">✓</span>Automated follow-ups and reminders</li>
+        <li><span class="check">✓</span>Staff permissions and roles</li>
+        <li><span class="check">✓</span>Reporting on attendance and retention</li>
+      </ul>
+    </div>
+    <div class="portal-card member">
+      <span class="badge">Member Side</span>
+      <h3>Keep members engaged</h3>
+      <p>A simple, branded experience your members use to stay connected to your gym.</p>
+      <ul class="feat-list">
+        <li><span class="check">✓</span>Browse and book classes</li>
+        <li><span class="check">✓</span>Manage appointments</li>
+        <li><span class="check">✓</span>View membership & billing status</li>
+        <li><span class="check">✓</span>Push reminders and updates</li>
+        <li><span class="check">✓</span>Self-service rescheduling</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section why-section" id="why">
+  <div class="section-head">
+    <div class="section-tag">Why LeverCRM</div>
+    <h2>More than software — the operating system for your gym.</h2>
+    <p>LeverCRM runs the administrative side of your business while strengthening the relationships that keep members around.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="num">01</div>
+      <h4>Handles your administration</h4>
+      <p>Scheduling, staff, billing, and reporting — the operational work of running a gym, handled in one system.</p>
+    </div>
+    <div class="why-card">
+      <div class="num">02</div>
+      <h4>Strengthens customer relationships</h4>
+      <p>Every member interaction is tracked and nurtured automatically, so no relationship falls through the cracks.</p>
+    </div>
+    <div class="why-card">
+      <div class="num">03</div>
+      <h4>Drives real engagement</h4>
+      <p>Automated reminders, follow-ups, and check-ins keep members active and coming back.</p>
+    </div>
+    <div class="why-card">
+      <div class="num">04</div>
+      <h4>Builds your community</h4>
+      <p>A built-in announcements page lets staff and members share updates — turning your gym into a community, not just a service.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="section-head">
+    <div class="section-tag">Pricing</div>
+    <h2>A plan for every stage of your gym.</h2>
+    <p>Four tiers, built to scale with you — from a single studio to a multi-location operation.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan">
+      <h4>Starter</h4>
+      <div class="price">$X<span>/mo</span></div>
+      <p class="desc">For single-location gyms just getting off spreadsheets.</p>
+      <ul>
+        <li><span class="c">✓</span>Admin dashboard</li>
+        <li><span class="c">✓</span>Member booking app</li>
+        <li><span class="c">✓</span>Class scheduling</li>
+        <li><span class="c">✓</span>Basic automated reminders</li>
+      </ul>
+      <!-- TODO: replace with Stripe checkout link -->
+      <a href="#" class="btn btn-outline">Choose Starter</a>
+    </div>
+    <div class="plan featured">
+      <span class="pop">MOST POPULAR</span>
+      <h4>Growth</h4>
+      <div class="price">$X<span>/mo</span></div>
+      <p class="desc">For gyms ready to automate retention and follow-up.</p>
+      <ul>
+        <li><span class="c">✓</span>Everything in Starter</li>
+        <li><span class="c">✓</span>Automated retention flows</li>
+        <li><span class="c">✓</span>Staff roles & permissions</li>
+        <li><span class="c">✓</span>Attendance reporting</li>
+      </ul>
+      <!-- TODO: replace with Stripe checkout link -->
+      <a href="#" class="btn">Choose Growth</a>
+    </div>
+    <div class="plan">
+      <h4>Pro</h4>
+      <div class="price">$X<span>/mo</span></div>
+      <p class="desc">For established gyms wanting deeper insight and control.</p>
+      <ul>
+        <li><span class="c">✓</span>Everything in Growth</li>
+        <li><span class="c">✓</span>Advanced reporting & analytics</li>
+        <li><span class="c">✓</span>Custom automation workflows</li>
+        <li><span class="c">✓</span>Priority support</li>
+      </ul>
+      <!-- TODO: replace with Stripe checkout link -->
+      <a href="#" class="btn btn-outline">Choose Pro</a>
+    </div>
+    <div class="plan">
+      <h4>Elite</h4>
+      <div class="price">$X<span>/mo</span></div>
+      <p class="desc">For multi-location gyms and franchise operators.</p>
+      <ul>
+        <li><span class="c">✓</span>Everything in Pro</li>
+        <li><span class="c">✓</span>Multi-location management</li>
+        <li><span class="c">✓</span>Dedicated onboarding</li>
+        <li><span class="c">✓</span>Custom integrations</li>
+      </ul>
+      <!-- TODO: replace with Stripe checkout link -->
+      <a href="#" class="btn btn-outline">Choose Elite</a>
+    </div>
+  </div>
+  <p class="pricing-note">Pricing and feature details to be finalized — placeholders shown above. Checkout will be handled securely via Stripe.</p>
+</section>
+
+<footer>
+  <div class="logo"><span class="lever">LeverCRM</span></div>
+  <p>© 2026 LeverAI. LeverCRM is built by LeverAI — we help people save time.</p>
+  <a href="mailto:admin@useleverai.com" class="support-link">Need help? Email admin@useleverai.com</a>
+</footer>
+
+</body>
+</html>
