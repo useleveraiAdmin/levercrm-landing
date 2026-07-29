@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — LeverCRM</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --cream: #F9F6F2;
+    --white: #FFFFFF;
+    --red: #E63946;
+    --red-dark: #C92B3B;
+    --red-light: #FDECEA;
+    --ink: #1A1A1A;
+    --muted: #64748B;
+    --border: rgba(26, 26, 26, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  header {
+    padding: 20px 24px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .logo span.crm {
+    background: var(--red);
+    color: var(--white);
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 20px 50px -22px rgba(26,26,26,0.15);
+  }
+
+  .card h1 { font-size: 24px; margin-bottom: 6px; }
+  .card > p.sub { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field { margin-bottom: 16px; }
+  input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    outline: none;
+  }
+  input:focus { border-color: var(--red); }
+
+  .slug-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .slug-row input { flex: 1; }
+  .slug-note { font-size: 12px; margin-top: 4px; }
+  .slug-note.ok { color: #1a7f4b; }
+  .slug-note.taken { color: var(--red); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: var(--red-dark); }
+  .btn:disabled { opacity: 0.6; cursor: default; }
+
+  .error {
+    color: var(--red);
+    font-size: 13.5px;
+    margin-top: 12px;
+  }
+
+  .foot-note {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+  .foot-note a { color: var(--red); font-weight: 600; }
+
+  .check-email h1 { font-size: 22px; margin-bottom: 12px; }
+  .check-email p { color: var(--muted); font-size: 14.5px; margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo"><span class="lever">LeverCRM</span><span class="crm">FOR GYMS</span></a>
+</header>
+
+<main>
+  <div class="card" id="signup-card">
+    <h1>Start your gym's account</h1>
+    <p class="sub">Free to start, upgrade any time.</p>
+
+    <form id="signup-form">
+      <div class="field">
+        <label for="gymName">Gym name</label>
+        <input id="gymName" required placeholder="Ironworks MMA">
+      </div>
+
+      <div class="field">
+        <label for="gymSlug">Gym URL</label>
+        <div class="slug-row">
+          <span>levercrm.net/portal/</span>
+          <input id="gymSlug" required>
+        </div>
+        <p class="slug-note" id="slug-note"></p>
+      </div>
+
+      <div class="field">
+        <label for="ownerName">Your name</label>
+        <input id="ownerName" required placeholder="Jane Smith">
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="8" required>
+      </div>
+
+      <button type="submit" class="btn" id="submit-btn">Create account</button>
+      <p class="error" id="error-msg" style="display:none"></p>
+    </form>
+
+    <p class="foot-note">Already have an account? <a href="https://levercrm.netlify.app/login">Sign in</a></p>
+  </div>
+</main>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://dvscivtzmquwwmzhetgh.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2c2NpdnR6bXF1d3dtemhldGdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNDk2MjYsImV4cCI6MjEwMDkyNTYyNn0.GRF11jy-axThSq6BlAYSGRFdB8RTAXt9YsfKdUNOsEc';
+  const APP_URL = 'https://levercrm.netlify.app';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const gymNameInput = document.getElementById('gymName');
+  const gymSlugInput = document.getElementById('gymSlug');
+  const slugNote = document.getElementById('slug-note');
+  const form = document.getElementById('signup-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const errorMsg = document.getElementById('error-msg');
+
+  function slugify(value) {
+    return value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+  }
+
+  let slugTouched = false;
+  let slugAvailable = null;
+  let slugCheckId = 0;
+
+  gymNameInput.addEventListener('input', () => {
+    if (!slugTouched) gymSlugInput.value = slugify(gymNameInput.value);
+    checkSlug();
+  });
+  gymSlugInput.addEventListener('input', () => {
+    slugTouched = true;
+    gymSlugInput.value = slugify(gymSlugInput.value);
+    checkSlug();
+  });
+
+  async function checkSlug() {
+    const slug = gymSlugInput.value;
+    slugNote.textContent = '';
+    slugNote.className = 'slug-note';
+    if (!slug) { slugAvailable = null; return; }
+    const id = ++slugCheckId;
+    await new Promise((r) => setTimeout(r, 350));
+    if (id !== slugCheckId) return;
+    const { data } = await supabase.rpc('is_gym_slug_available', { p_slug: slug });
+    if (id !== slugCheckId) return;
+    slugAvailable = data ?? null;
+    if (slugAvailable === true) {
+      slugNote.textContent = 'Available.';
+      slugNote.className = 'slug-note ok';
+    } else if (slugAvailable === false) {
+      slugNote.textContent = 'That URL is taken.';
+      slugNote.className = 'slug-note taken';
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorMsg.style.display = 'none';
+
+    if (slugAvailable === false) {
+      errorMsg.textContent = 'That gym URL is already taken — try another.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Creating your account…';
+
+    const gymName = gymNameInput.value;
+    const gymSlug = gymSlugInput.value;
+    const ownerName = document.getElementById('ownerName').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          role_intent: 'gym_owner',
+          gym_name: gymName,
+          gym_slug: gymSlug,
+          owner_name: ownerName,
+        },
+      },
+    });
+
+    if (error) {
+      errorMsg.textContent = error.message;
+      errorMsg.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Create account';
+      return;
+    }
+
+    document.getElementById('signup-card').innerHTML = `
+      <div class="check-email">
+        <h1>Check your email</h1>
+        <p>We sent a confirmation link to <strong>${email}</strong>. Confirm it, then sign in to finish setting up ${gymName}.</p>
+        <a href="${APP_URL}/login" class="btn" style="display:inline-flex;text-decoration:none;">Go to sign in</a>
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>
